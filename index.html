@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Find the jobs your resume already fits.</h1>
+  <p class="lead">Upload your resume and we’ll rank {{ job_count }} open roles by how well your skills match, and show which skills to learn next.</p>
+</section>
+
+<form class="panel" action="{{ url_for('match') }}" method="post" enctype="multipart/form-data">
+  <label for="resume">Resume file (PDF, DOCX or TXT, up to 5 MB)</label>
+  <input id="resume" type="file" name="resume" accept=".pdf,.docx,.txt">
+
+  <p class="or">or paste your resume text</p>
+  <textarea name="resume_text" rows="8" placeholder="Skills: Python, Flask, SQL…"></textarea>
+
+  <button type="submit">Find matching jobs</button>
+</form>
+{% endblock %}

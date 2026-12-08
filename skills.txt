@@ -1,0 +1,65 @@
+# One skill per line. Format: canonical name | alias | alias ...
+# Aliases are mapped to the canonical name so "js" and "javascript" count as the same skill.
+python | py
+java
+javascript | js | es6
+typescript | ts
+c++ | cpp
+c#
+go | golang
+kotlin
+sql
+mysql
+postgresql | postgres
+mongodb | mongo
+redis
+html
+css
+react | react.js | reactjs
+angular
+node.js | nodejs | node
+express | express.js
+django
+flask
+fastapi
+spring boot | springboot
+spring
+hibernate
+rest api | rest apis | restful | rest
+graphql
+microservices
+docker
+kubernetes | k8s
+aws | amazon web services
+azure
+gcp | google cloud
+git | github
+linux
+ci/cd | cicd
+jenkins
+pandas
+numpy
+scikit-learn | sklearn
+tensorflow
+pytorch
+machine learning | ml
+deep learning | dl
+nlp | natural language processing
+computer vision | opencv
+data analysis | data analytics
+data visualization | matplotlib | seaborn
+power bi | powerbi
+tableau
+excel
+statistics
+spark | pyspark | apache spark
+hadoop
+airflow
+kafka
+selenium
+junit
+pytest
+agile | scrum
+jira
+android
+figma

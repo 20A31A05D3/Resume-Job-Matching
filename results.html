@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Your matches · JobMatch{% endblock %}
+{% block content %}
+<section class="summary">
+  <h1>Your top matches</h1>
+  {% if contact.email or contact.phone %}
+    <p class="muted">Resume for {{ contact.email or '' }} {{ contact.phone or '' }}</p>
+  {% endif %}
+  <h2>Skills we found ({{ skills|length }})</h2>
+  {% if skills %}
+    <ul class="chips">{% for s in skills %}<li>{{ s }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="muted">We didn’t recognise any skills. Add a clear “Skills” section to your resume and try again.</p>
+  {% endif %}
+
+  {% if gaps %}
+    <h2>Learn next</h2>
+    <p class="muted">These skills are missing from several of your top matches.</p>
+    <ul class="chips gap">{% for skill, n in gaps %}<li>{{ skill }} <small>in {{ n }} jobs</small></li>{% endfor %}</ul>
+  {% endif %}
+</section>
+
+<ol class="results">
+  {% for r in results %}
+  <li class="result">
+    <div class="ring" style="--p: {{ r.score }}"><span>{{ r.score|round|int }}%</span></div>
+    <div class="result-body">
+      <h3>{{ r.job.title }}</h3>
+      <p class="muted">{{ r.job.company }}, {{ r.job.location }} ({{ r.job.experience }})</p>
+      <p class="scores">Skills matched {{ r.skill_score|round|int }}%, description similarity {{ r.text_score|round|int }}%</p>
+      {% if r.matched_skills %}<ul class="chips">{% for s in r.matched_skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+      {% if r.missing_skills %}<ul class="chips gap">{% for s in r.missing_skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+<p><a href="{{ url_for('index') }}">Match another resume</a></p>
+{% endblock %}

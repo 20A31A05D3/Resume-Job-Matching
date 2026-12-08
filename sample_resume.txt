@@ -1,0 +1,15 @@
+Ananya Sharma
+ananya.sharma@example.com | +91 98480 12345 | github.com/ananya-dev
+
+SUMMARY
+Final-year B.Tech CSE student who enjoys building backend services and data tools.
+
+SKILLS
+Python, Flask, Django, SQL, MySQL, pandas, NumPy, scikit-learn, Git, HTML, CSS, REST APIs
+
+PROJECTS
+Grievance Tracker - Flask + MySQL web app to log and track civic complaints, deployed on Render.
+Movie Recommender - content-based recommendation system using TF-IDF and cosine similarity.
+
+INTERNSHIP
+Python Intern, DataBridge (May-Jul 2026): cleaned sales data with pandas and built REST endpoints in Django.

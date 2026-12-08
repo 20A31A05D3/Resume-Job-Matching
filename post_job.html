@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Post a job · JobMatch{% endblock %}
+{% block content %}
+<h1>Post a job</h1>
+<form class="panel" method="post">
+  <label for="title">Job title</label>
+  <input id="title" name="title" value="{{ form.title or '' }}" required>
+  <label for="company">Company</label>
+  <input id="company" name="company" value="{{ form.company or '' }}" required>
+  <label for="location">Location</label>
+  <input id="location" name="location" value="{{ form.location or '' }}">
+  <label for="experience">Experience</label>
+  <input id="experience" name="experience" placeholder="0-2 years" value="{{ form.experience or '' }}">
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="6" required>{{ form.description or '' }}</textarea>
+  <label for="skills">Required skills, separated by commas</label>
+  <input id="skills" name="skills" placeholder="python, flask, sql" value="{{ form.skills or '' }}" required>
+  <button type="submit">Post job</button>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Jobs · JobMatch{% endblock %}
+{% block content %}
+<h1>Open jobs ({{ jobs|length }})</h1>
+<ul class="joblist">
+  {% for j in jobs %}
+  <li class="panel">
+    <h3>{{ j.title }}</h3>
+    <p class="muted">{{ j.company }}, {{ j.location }} ({{ j.experience }})</p>
+    <p>{{ j.description }}</p>
+    <ul class="chips">{% for s in j.skills %}<li>{{ s }}</li>{% endfor %}</ul>
+  </li>
+  {% else %}
+  <li>No jobs yet. <a href="{{ url_for('new_job') }}">Post the first one.</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}
